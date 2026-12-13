@@ -285,6 +285,13 @@ class MainActivity : Activity() {
         card().apply {
             slider(this,tr("Keyboard height"),prefs.height,85,120) { prefs.height=it }
             addView(text(tr("Hold the top edge of the keyboard and drag to resize while typing."),13f,muted))
+            addView(text(tr("Keyboard profile"),15f,bold=true).apply { setPadding(0,dp(16),0,dp(8)) })
+            val profiles=KeyboardProfiles.all
+            addView(segments(profiles.map { tr(it.name) },profiles.indexOfFirst { it.id==prefs.keyboardProfile }.coerceAtLeast(0)) { index ->
+                prefs.keyboardProfile=profiles[index].id
+                layoutPreview.invalidate()
+            })
+            addView(text(tr("Choose the key spacing, side margins, and key shape that feel familiar."),13f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             addView(setting(tr("Show number row"),prefs.numberRow,FeelIcon.Kind.NumberRow) { prefs.numberRow=it;layoutPreview.invalidate() })
             addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
         }
