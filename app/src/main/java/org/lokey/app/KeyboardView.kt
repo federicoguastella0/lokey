@@ -347,6 +347,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     override fun onConfigurationChanged(newConfig:Configuration) {
         super.onConfigurationChanged(newConfig);labelMetrics.clear();updateGeometry()
     }
+    private val keyboardProfile get() = KeyboardProfiles.get(prefs.keyboardProfile)
     private fun unit()=height/(units()-(if(suggestionsVisible) 0 else 48))
     private fun layoutKeys() {
         keysDirty=true
@@ -358,8 +359,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         keysDirty=false;adaptiveDirty=false;glideCenters=null
         keys.clear()
         val u = unit()
-        val margin = dp(5f)
-        val gap = dp(4f)
+        val margin = dp(keyboardProfile.horizontalMarginDp)
+        val gap = dp(keyboardProfile.keyGapDp)
         val rowHeight = 48 * u
         var rowIndex=0
         splitEdge=if(split) min(dp(340f),width*.39f) else 0f
@@ -483,7 +484,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             val letterTop=if(showNumbers) 96f else 48f
             val letterHeight=if(showNumbers) 48f else 48f+48f/layout.rows.size
             layout.rows.forEachIndexed { index,letters ->
-                val inset=if(index==1 && letters.size<layout.rows.first().size) dp(15f) else 0f
+                val inset=if(index==1 && letters.size<layout.rows.first().size) dp(keyboardProfile.indentedRowInsetDp) else 0f
                 val keys=nativeLetters(letters)
                 val values=if(index==layout.rows.lastIndex) listOf(Key(if(caps) "⇪" else "⇧",if(caps) "lock" else if(shift) "once" else "caps",1.35f,"shift"))+keys+Key("⌫","hold",1.35f,"delete") else keys
                 row(values,(letterTop+index*letterHeight)*u,inset,h=letterHeight*u)
@@ -497,7 +498,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 key(label,(listOf(code,localized)+extras.map { it.toString() }).distinct().filter { it!=label })
             }
             row(marks(if(symbolPage) "~`|•√π÷×¶∆" else "@#\$€%&-+()"),96*u)
-            row(marks(if(symbolPage) "£¥¢©®™✓§^" else "\"':;/_=!?"),144*u,dp(15f))
+            row(marks(if(symbolPage) "£¥¢©®™✓§^" else "\"':;/_=!?"),144*u,dp(keyboardProfile.indentedRowInsetDp))
             row(listOf(Key(if(symbolPage) "123" else "=/<","more",1.35f,"page"))+
                 marks(if(symbolPage) "…°∞≠≤≥≈¿¡" else "[]{}<>\\*")+Key("⌫","hold",1.35f,"delete"),192*u)
         }
@@ -514,7 +515,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         adaptiveDirty=false
         for(key in keys) key.rect.set(key.anchor)
         if(!adaptiveTouch() || !probabilistic) return
-        val gap=dp(4f)
+        val gap=dp(keyboardProfile.keyGapDp)
         for(index in 1 until keys.size) {
             val a=keys[index-1];val b=keys[index]
             if(a.row!=b.row) continue
@@ -643,14 +644,14 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
             paint.color=if(pressed) KeyboardTheme.blend(fill,KeyboardTheme.ink(fill),.17f) else fill
             var textColor=if(contrast) Color.BLACK else KeyboardTheme.ink(fill)
             if(bitmap!=null && !active && custom==null && rowColor==null) {
-                canvas.drawRoundRect(key.rect,dp(8f),dp(8f),paint)
+                canvas.drawRoundRect(key.rect,dp(keyboardProfile.cornerRadiusDp),dp(keyboardProfile.cornerRadiusDp),paint)
                 paint.shader=keycapShader
                 imagePoint[0]=key.rect.centerX();imagePoint[1]=key.rect.centerY();imageInverse.mapPoints(imagePoint)
                 val pixel=bitmap.getPixel(imagePoint[0].toInt().coerceIn(0,bitmap.width-1),imagePoint[1].toInt().coerceIn(0,bitmap.height-1))
                 textColor=KeyboardTheme.ink(KeyboardTheme.blend(fill,pixel,Color.alpha(pixel)/255f))
             }
-            canvas.drawRoundRect(key.rect, dp(8f), dp(8f), paint);paint.shader=null
-            if(bitmap!=null && pressed) { paint.color=0x33777777;canvas.drawRoundRect(key.rect,dp(8f),dp(8f),paint) }
+            canvas.drawRoundRect(key.rect, dp(keyboardProfile.cornerRadiusDp), dp(keyboardProfile.cornerRadiusDp), paint);paint.shader=null
+            if(bitmap!=null && pressed) { paint.color=0x33777777;canvas.drawRoundRect(key.rect,dp(keyboardProfile.cornerRadiusDp),dp(keyboardProfile.cornerRadiusDp),paint) }
             if(!contrast) {
                 paint.color = palette.shadow
                 canvas.drawRoundRect(key.rect.left, key.rect.bottom - dp(2f), key.rect.right, key.rect.bottom + dp(1f), dp(8f), dp(8f), paint)
