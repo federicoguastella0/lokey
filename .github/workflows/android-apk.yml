@@ -1,0 +1,95 @@
+name: Build Android APK
+
+on:
+  push:
+    branches:
+      - feat/adaptive-keyboard-profiles
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+
+    steps:
+      - name: Check out Lokey
+        uses: actions/checkout@v4
+        with:
+          path: lokey
+
+      - name: Check out pinned inference runtimes
+        uses: actions/checkout@v4
+        with:
+          repository: Loina-AI/loina-core
+          ref: b1c33435ccf9c04eca35a16d6c1920e398d8bf5d
+          path: loina-core
+          fetch-depth: 1
+
+      - name: Check out pinned llama.cpp
+        uses: actions/checkout@v4
+        with:
+          repository: Loina-AI/llama.cpp
+          ref: a59247d746f5519a73e9d7c9de81c9c7aba488f4
+          path: llama.cpp
+          fetch-depth: 1
+
+      - name: Check out pinned whisper.cpp
+        uses: actions/checkout@v4
+        with:
+          repository: Loina-AI/whisper.cpp
+          ref: 42e358ab1258f46530b5b8494a930a9927bf9ed2
+          path: whisper.cpp
+          fetch-depth: 1
+
+      - name: Check out pinned transcribe.cpp
+        uses: actions/checkout@v4
+        with:
+          repository: handy-computer/transcribe.cpp
+          ref: fcdf11ce393741db1bf7a84c9d3b6d74c6684866
+          path: transcribe.cpp
+          fetch-depth: 1
+
+      - name: Apply shared GGML patch
+        working-directory: transcribe.cpp
+        run: git apply ../lokey/patches/transcribe-shared-ggml.patch
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK, NDK and CMake
+        run: |
+          sdkmanager --install "platforms;android-37" "ndk;28.2.13676358" "cmake;3.31.6"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        working-directory: lokey
+        run: ./gradlew --no-daemon :app:assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: lokey-debug-apk
+          path: lokey/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
