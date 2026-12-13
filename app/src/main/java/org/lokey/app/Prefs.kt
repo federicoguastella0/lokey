@@ -197,6 +197,13 @@ class Prefs(context: Context) {
     var height: Int
         get() = store.getInt("height", 100)
         set(value) { store.edit().putInt("height", value).apply() }
+    var keyboardProfile: String
+        get() = store.getString("keyboard_profile", "balanced")!!
+            .takeIf { id -> KeyboardProfiles.all.any { it.id == id } } ?: "balanced"
+        set(value) {
+            val id = KeyboardProfiles.all.firstOrNull { it.id == value }?.id ?: "balanced"
+            store.edit().putString("keyboard_profile", id).apply()
+        }
     var numberRow:Boolean
         get()=store.getBoolean("number_row",true)
         set(value) { store.edit().putBoolean("number_row",value).apply() }
