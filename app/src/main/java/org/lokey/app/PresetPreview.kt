@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.View
 import android.widget.FrameLayout
 
-class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,selected:()->Unit):FrameLayout(context) {
+class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,selected:()->Unit,profile:String?=null):FrameLayout(context) {
     private val fullWidth=resources.displayMetrics.widthPixels
     private val fullHeight=(325*resources.displayMetrics.density).toInt()
     private val keyboard=KeyboardView(context,prefs,object:KeyboardView.Listener {
@@ -18,7 +18,7 @@ class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeig
         override fun candidate(word:String) { }
         override fun feedback(key:String,down:Boolean) { }
     }).apply {
-        previewTheme=theme;previewDesign=design;selectPreview=selected;pivotX=0f;pivotY=0f
+        previewTheme=theme;previewDesign=design;previewProfile=profile;selectPreview=selected;pivotX=0f;pivotY=0f
         importantForAccessibility=View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
         editor(false,"Done",false)
     }
