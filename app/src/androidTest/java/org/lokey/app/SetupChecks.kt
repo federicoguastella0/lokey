@@ -59,7 +59,7 @@ object SetupChecks {
         info.flags=info.flags or android.accessibilityservice.AccessibilityServiceInfo.FLAG_RETRIEVE_INTERACTIVE_WINDOWS
         test.uiAutomation.serviceInfo=info
         val store=context.getSharedPreferences("lokey",Context.MODE_PRIVATE)
-        val keys=listOf("setup_complete","setup_language","multilingual_v1","model","speech_model","layout","app_light")
+        val keys=listOf("setup_complete","setup_language","multilingual_v1","model","speech_model","layout","app_light","keyboard_profile")
         val original=keys.associateWith { store.all[it] }
         val prefs=Prefs(context)
         var activity:Activity?=null
@@ -111,6 +111,13 @@ object SetupChecks {
                 }
                 capture(test,context,setup,"setup-preview-chinese-"+if(light) "light" else "dark")
                 test.runOnMainSync {
+                    find(setup.window.decorView,"Setup continue")!!.performClick()
+                    check(find(setup.window.decorView,"Keyboard style: Android familiare")!=null)
+                    check(find(setup.window.decorView,"Keyboard style: Compatto")!=null)
+                    check(find(setup.window.decorView,"Keyboard style: Spazioso")!=null)
+                    check(find(setup.window.decorView,"Keyboard style: Essenziale")!=null)
+                    check(find(setup.window.decorView,"Preview Android familiare")!=null)
+                    capture(test,context,setup,"setup-keyboard-style-"+if(light) "light" else "dark")
                     find(setup.window.decorView,"Setup continue")!!.performClick()
                     val text=labels(setup.window.decorView).joinToString("\n")
                     check("✓  Qwen 3.5" in text && "✓  Qwen3 ASR" in text)
