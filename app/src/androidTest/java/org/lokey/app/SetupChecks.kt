@@ -112,11 +112,11 @@ object SetupChecks {
                 capture(test,context,setup,"setup-preview-chinese-"+if(light) "light" else "dark")
                 test.runOnMainSync {
                     find(setup.window.decorView,"Setup continue")!!.performClick()
-                    check(find(setup.window.decorView,"Keyboard style: Android familiare")!=null)
-                    check(find(setup.window.decorView,"Keyboard style: Compatto")!=null)
-                    check(find(setup.window.decorView,"Keyboard style: Spazioso")!=null)
+                    check(find(setup.window.decorView,"Keyboard style: Android · Gboard")!=null)
+                    check(find(setup.window.decorView,"Keyboard style: Samsung · Keyboard")!=null)
+                    check(find(setup.window.decorView,"Keyboard style: iOS · Apple")!=null)
                     check(find(setup.window.decorView,"Keyboard style: Essenziale")!=null)
-                    check(find(setup.window.decorView,"Preview Android familiare")!=null)
+                    check(find(setup.window.decorView,"Preview Android · Gboard")!=null)
                 }
                 capture(test,context,setup,"setup-keyboard-style-"+if(light) "light" else "dark")
                 test.runOnMainSync {
