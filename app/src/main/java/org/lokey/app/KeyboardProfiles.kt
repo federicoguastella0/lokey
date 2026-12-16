@@ -12,10 +12,10 @@ data class KeyboardProfile(
 
 object KeyboardProfiles {
     val all = listOf(
-        KeyboardProfile("balanced", "Bilanciato", 5f, 4f, 5f, 15f, 8f),
+        KeyboardProfile("balanced", "Standard", 5f, 4f, 5f, 15f, 8f),
         KeyboardProfile("compact", "Compatto", 3f, 2f, 3f, 10f, 5f),
         KeyboardProfile("comfort", "Comfort", 7f, 5f, 7f, 18f, 10f),
-        KeyboardProfile("classic", "Classico", 5f, 3f, 4f, 15f, 3f)
+        KeyboardProfile("classic", "Essenziale", 5f, 3f, 4f, 15f, 3f)
     )
 
     fun get(id: String): KeyboardProfile =
