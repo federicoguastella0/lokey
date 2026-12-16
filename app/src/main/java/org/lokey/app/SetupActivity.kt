@@ -29,7 +29,7 @@ class SetupActivity:AppScreen() {
         manualModels=state?.getBoolean("manual_models") ?: false
         if(state==null && intent.getBooleanExtra("downloads",false)) {
             val chosen=getSharedPreferences("setup_downloads",MODE_PRIVATE)
-            step=1;textChoice=chosen.getString("text",textChoice)!!;voiceChoice=chosen.getString("voice",voiceChoice)!!
+            step=2;textChoice=chosen.getString("text",textChoice)!!;voiceChoice=chosen.getString("voice",voiceChoice)!!
             manualModels=true
         }
         if(android.os.Build.VERSION.SDK_INT>=33) onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { back() }
