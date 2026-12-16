@@ -347,7 +347,8 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
     override fun onConfigurationChanged(newConfig:Configuration) {
         super.onConfigurationChanged(newConfig);labelMetrics.clear();updateGeometry()
     }
-    private val keyboardProfile get() = KeyboardProfiles.get(prefs.keyboardProfile)
+    var previewProfile:String?=null
+    private val keyboardProfile get() = KeyboardProfiles.get(previewProfile ?: prefs.keyboardProfile)
     private fun unit()=height/(units()-(if(suggestionsVisible) 0 else 48))
     private fun layoutKeys() {
         keysDirty=true
