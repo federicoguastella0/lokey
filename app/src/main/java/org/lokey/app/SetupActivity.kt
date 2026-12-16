@@ -175,7 +175,7 @@ class SetupActivity:AppScreen() {
     }
     private fun chosen()=listOfNotNull(Models.text.first { it.id==textChoice },Models.voices.firstOrNull { it.id==voiceChoice })
     private fun updateDownloads() {
-        if(step!=1) return
+        if(step!=2) return
         fun update(view:DownloadProgress?,model:Models.Model) {
             val ready=Models.ready(this,model)
             view?.update(Models.downloadState(this,model)?.takeIf { it.active || !ready },if(ready) tr("Ready on this device") else model.detail+tr(" · Not downloaded"))
