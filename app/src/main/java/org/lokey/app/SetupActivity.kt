@@ -49,7 +49,7 @@ class SetupActivity:AppScreen() {
         layoutPreview=null;layoutTitle=null
         modelChoices.clear()
         val root=frame(tr("Welcome to Lokey")) { back() }
-        root.addView(text("${step+1} / 2   ·   "+if(step==0) tr("Your keyboard") else tr("Your models"),12f,accent,true).apply { setPadding(dp(24),dp(8),dp(24),dp(8)) })
+        root.addView(text("${step+1} / 3   ·   "+when(step) { 0 -> tr("Your layout"); 1 -> tr("Keyboard style"); else -> tr("Your models") },12f,accent,true).apply { setPadding(dp(24),dp(8),dp(24),dp(8)) })
         val content=vertical().apply { setPadding(dp(24),dp(12),dp(24),dp(12)) }
         val scroll=ScrollView(this).apply { addView(content) };root.addView(scroll,LinearLayout.LayoutParams(-1,0,1f))
         if(step==0) {
@@ -80,6 +80,28 @@ class SetupActivity:AppScreen() {
                 addView(text(tr("Two ways to use QWERTY"),16f,bold=true))
                 addView(text(tr("Intl · hold L for ' or \"; hold Q for ` or ~. Dead keys: ' + e → é, ` + e → è, ' + Space → '.\nAccent · shared accent menus, with extra letters for your language."),12f,muted))
             }
+        } else if(step==1) {
+            content.addView(text(tr("Choose your keyboard style."),26f,bold=true))
+            content.addView(text(tr("Keep familiar key sizes and spacing, or choose a more compact or spacious arrangement. You can change this later in settings."),13f,muted).apply { setPadding(0,dp(8),0,dp(16)) })
+            KeyboardProfiles.all.forEach { profile ->
+                val selected=profile.id==prefs.keyboardProfile
+                val option=box(content).apply {
+                    isClickable=true;isFocusable=true;isSelected=selected
+                    background=shape(selected=selected)
+                    setOnClickListener { prefs.keyboardProfile=profile.id;render() }
+                    addView(text(tr(profile.name),17f,bold=true))
+                    addView(text(when(profile.id) {
+                        "balanced" -> tr("Familiar proportions and balanced spacing.")
+                        "compact" -> tr("Smaller gaps and tighter side margins.")
+                        "comfort" -> tr("More room between keys and wider margins.")
+                        else -> tr("Simple shapes with moderate spacing.")
+                    },12f,muted).apply { setPadding(0,dp(4),0,dp(8)) })
+                    addView(PresetPreview(this@SetupActivity,prefs,prefs.keyboardTheme,112,profile=profile.id) { }.apply {
+                        contentDescription=tr("Preview %1\$s",tr(profile.name))
+                    },LinearLayout.LayoutParams(-1,dp(112)))
+                }
+                option.contentDescription=tr("Keyboard style: %1\$s",tr(profile.name))
+            }
         } else {
             content.addView(text(tr("Choose your models."),26f,bold=true))
             content.addView(text(tr("One for text, one for voice. Suggested for %1\$s.",tr(language.name)),13f,muted).apply { setPadding(0,dp(8),0,dp(16)) })
@@ -102,11 +124,11 @@ class SetupActivity:AppScreen() {
             if(resources.configuration.orientation==android.content.res.Configuration.ORIENTATION_LANDSCAPE) content.addView(preview) else root.addView(preview)
         }
         val bottom=vertical().apply { setPadding(dp(24),dp(10),dp(24),dp(16)) }
-        next=button(if(step==0) tr("Choose models") else tr("Download models"),true) {
-            if(step==0) { syncModels();step=1;render() } else downloadOrFinish()
+        next=button(when(step) { 0 -> tr("Choose keyboard style"); 1 -> tr("Choose models"); else -> tr("Download models") },true) {
+            when(step) { 0 -> { step=1;render() }; 1 -> { syncModels();step=2;render() }; else -> downloadOrFinish() }
         }.apply { contentDescription=tr("Setup continue") }
         bottom.addView(next,LinearLayout.LayoutParams(-1,-2))
-        if(step==1 && chosen().any { !Models.ready(this,it) }) bottom.addView(button(tr("Use keyboard without downloading")) { finishSetup() }.apply { contentDescription=tr("Skip model downloads") },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10) })
+        if(step==2 && chosen().any { !Models.ready(this,it) }) bottom.addView(button(tr("Use keyboard without downloading")) { finishSetup() }.apply { contentDescription=tr("Skip model downloads") },LinearLayout.LayoutParams(-1,-2).apply { topMargin=dp(10) })
         root.addView(bottom);updateDownloads()
     }
     private fun modelChoice(parent:LinearLayout,voice:Boolean) {
