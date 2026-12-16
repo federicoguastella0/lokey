@@ -362,6 +362,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
         val u = unit()
         val margin = dp(keyboardProfile.horizontalMarginDp)
         val gap = dp(keyboardProfile.keyGapDp)
+        val verticalGap = keyboardProfile.verticalGapDp * u
         val rowHeight = 48 * u
         var rowIndex=0
         splitEdge=if(split) min(dp(340f),width*.39f) else 0f
@@ -378,7 +379,7 @@ class KeyboardView(context: Context, private val prefs: Prefs, private val liste
                 val w=if(minimum>0f) minimum+flexible*weight/sum else (available+gap)*weight/sum-gap
                 if(key!=null) {
                     val top=y-(if(suggestionsVisible) 0f else 48*u)
-                    key.rect.set(x,top,x+w,top+h-5*u)
+                    key.rect.set(x,top,x+w,top+h-verticalGap)
                     key.anchor.set(key.rect);key.row=rowIndex;keys.add(key)
                 }
                 x+=w+gap
