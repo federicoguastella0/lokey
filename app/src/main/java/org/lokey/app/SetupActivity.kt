@@ -82,7 +82,7 @@ class SetupActivity:AppScreen() {
             }
         } else if(step==1) {
             content.addView(text(tr("Choose your keyboard style."),26f,bold=true))
-            content.addView(text(tr("Keep familiar key sizes and spacing, or choose a more compact or spacious arrangement. You can change this later in settings."),13f,muted).apply { setPadding(0,dp(8),0,dp(16)) })
+            content.addView(text(tr("Choose the keyboard style closest to the one you already use. You can change it later in settings."),13f,muted).apply { setPadding(0,dp(8),0,dp(16)) })
             KeyboardProfiles.all.forEach { profile ->
                 val selected=profile.id==prefs.keyboardProfile
                 val option=box(content).apply {
@@ -91,10 +91,10 @@ class SetupActivity:AppScreen() {
                     setOnClickListener { prefs.keyboardProfile=profile.id;render() }
                     addView(text(tr(profile.name),17f,bold=true))
                     addView(text(when(profile.id) {
-                        "balanced" -> tr("Familiar proportions and balanced spacing.")
-                        "compact" -> tr("Smaller gaps and tighter side margins.")
-                        "comfort" -> tr("More room between keys and wider margins.")
-                        else -> tr("Simple shapes with moderate spacing.")
+                        "balanced" -> tr("Inspired by the standard Gboard layout on Android phones.")
+                        "compact" -> tr("Inspired by the standard Samsung Keyboard on Galaxy phones.")
+                        "comfort" -> tr("Inspired by the standard Apple keyboard on iPhone.")
+                        else -> tr("Lokey’s own simple style, independent of a platform keyboard.")
                     },12f,muted).apply { setPadding(0,dp(4),0,dp(8)) })
                     addView(PresetPreview(this@SetupActivity,prefs,prefs.keyboardTheme,112,profile=profile.id) { }.apply {
                         contentDescription=tr("Preview %1\$s",tr(profile.name))
