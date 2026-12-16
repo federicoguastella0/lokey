@@ -117,7 +117,9 @@ object SetupChecks {
                     check(find(setup.window.decorView,"Keyboard style: Spazioso")!=null)
                     check(find(setup.window.decorView,"Keyboard style: Essenziale")!=null)
                     check(find(setup.window.decorView,"Preview Android familiare")!=null)
-                    capture(test,context,setup,"setup-keyboard-style-"+if(light) "light" else "dark")
+                }
+                capture(test,context,setup,"setup-keyboard-style-"+if(light) "light" else "dark")
+                test.runOnMainSync {
                     find(setup.window.decorView,"Setup continue")!!.performClick()
                     val text=labels(setup.window.decorView).joinToString("\n")
                     check("✓  Qwen 3.5" in text && "✓  Qwen3 ASR" in text)
