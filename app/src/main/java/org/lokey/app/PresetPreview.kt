@@ -4,7 +4,7 @@ import android.content.Context
 import android.view.View
 import android.widget.FrameLayout
 
-class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,selected:()->Unit,profile:String?=null):FrameLayout(context) {
+class PresetPreview(context:Context,prefs:Prefs,theme:String,private val maxHeightDp:Int=Int.MAX_VALUE,design:DesignPresets.Design?=null,profile:String?=null,selected:()->Unit):FrameLayout(context) {
     private val fullWidth=resources.displayMetrics.widthPixels
     private val fullHeight=(325*resources.displayMetrics.density).toInt()
     private val keyboard=KeyboardView(context,prefs,object:KeyboardView.Listener {
