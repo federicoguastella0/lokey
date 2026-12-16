@@ -291,7 +291,7 @@ class MainActivity : Activity() {
                 prefs.keyboardProfile=profiles[index].id
                 layoutPreview.invalidate()
             })
-            addView(text(tr("Change the key spacing, side margins, vertical gaps, and key shape. Your layout and language stay the same."),13f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
+            addView(text(tr("Choose a familiar platform-inspired keyboard style. Your language layout and color theme stay independent."),13f,muted).apply { setPadding(0,dp(8),0,dp(8)) })
             addView(setting(tr("Show number row"),prefs.numberRow,FeelIcon.Kind.NumberRow) { prefs.numberRow=it;layoutPreview.invalidate() })
             addView(setting(tr("Split keyboard in landscape"),prefs.splitLandscape,FeelIcon.Kind.SplitKeyboard) { prefs.splitLandscape=it })
         }
