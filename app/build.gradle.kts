@@ -60,8 +60,8 @@ android {
         testInstrumentationRunner = "org.lokey.app.KeyboardTest"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild { cmake {
-            arguments += listOf("-DANDROID_STL=c++_static", "-DCMAKE_BUILD_TYPE=Release",
-                "-DCMAKE_JOB_POOLS=compile=4", "-DCMAKE_JOB_POOL_COMPILE=compile")
+        arguments += listOf("-DANDROID_STL=c++_static",
+            "-DCMAKE_JOB_POOLS=compile=4", "-DCMAKE_JOB_POOL_COMPILE=compile")
             providers.gradleProperty("lokeyRuntimeRoot").orNull?.let { arguments += "-DLOKEY_RUNTIME_ROOT=$it" }
             targets += "lokey"
             if(hexagonSdk!=null) {
